@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="lv"><head><meta charset="utf-8"><title>RodisLV chess</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="chess.com rapid partiju statistika par pēdējām 90 dienām. Strādā arī bez interneta.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#12343b">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RodisLV chess"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikonas/180.png"><link rel="icon" href="ikonas/192.png">
+<link rel="stylesheet" href="stils.css"><link rel="stylesheet" href="lite.css"></head><body data-s="">
+<section id="start"><div>
+<svg class="kn" viewBox="0 0 45 45" aria-hidden="true"><use href="#wN" width="45" height="45"/></svg>
+<h1>RodisLV chess</h1><p>Pēdējās 90 dienas no chess.com: stiprās puses, kļūdas, atklātnes, taktika un treniņš no tavām paša partijām.</p>
+<div id="how" hidden><h2>Vispirms uzliec sākuma ekrānā</h2><ol><li>Safari apakšā pieskaries <b>Kopīgot</b> (kvadrātiņš ar bultiņu; jaunākā iOS tas ir aiz pogas <b>…</b>).</li><li>Izvēlies <b>Pievienot sākuma ekrānam</b>.</li><li>Atver lietotni no jaunās ikonas un tur ieraksti savu lietotājvārdu.</li></ol></div>
+<form id="uf"><label for="un">Tavs chess.com lietotājvārds</label><input id="un" name="username" value="RodisLV" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false" enterkeyhint="go" maxlength="30"><button id="go" class="on">Rādīt statistiku</button></form>
+<p id="sm" role="status"></p><progress id="sp" max="1" value="0" hidden></progress>
+<p class="note">Parole nav vajadzīga. Pirmajā reizē telefons pats izskata katru partiju, tas var aizņemt vairākas minūtes.</p></div></section>
+<nav id="nav"></nav>
+<header id="top"><div class="wrap"><div class="bar"><button id="who" type="button" aria-haspopup="dialog"></button><span id="upd"></span><button id="re" type="button" aria-label="Ielādēt jaunās partijas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6M20 4v7h-7"/></svg></button></div>
+<div id="subs" hidden></div>
+<h1 id="h1"></h1><p id="sub"></p></div><div id="rating" class="chart"></div></header>
+<div id="st" role="status" hidden></div>
+<section id="filters"></section>
+<main id="main" class="wrap"></main>
+<footer class="wrap"><details><summary id="mt"></summary><div id="method"></div></details></footer>
+<button id="nv" type="button" hidden>Ir jauna lietotnes versija. Pieskaries, lai atjaunotu.</button>
+<div id="tip" hidden></div><dialog id="dlg"></dialog><dialog id="fd"></dialog><dialog id="pd"></dialog><dialog id="tp" aria-label="Trofeja"></dialog>
+<div id="defs" hidden></div>
+<script src="versija.js"></script><script src="figuras.js"></script><script src="sahs.js"></script><script src="analize.js"></script><script src="app.js"></script><script src="dati.js"></script></body></html>
