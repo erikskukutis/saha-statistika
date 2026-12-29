@@ -64,3 +64,5 @@ dialog#tp{margin:auto;width:min(440px,calc(100vw - 32px));height:fit-content;max
 @media(prefers-reduced-motion:no-preference){dialog#tp.nw .tpa .ta,dialog#tp.nw .tp3{animation:tpop .8s cubic-bezier(.2,1.5,.4,1) both}@keyframes tpop{from{transform:scale(.1) rotate(-25deg);opacity:0}55%{opacity:1}}.ray{animation:sp 24s linear infinite}@keyframes sp{to{rotate:1turn}}.nw .tcf i{animation:tcf 1.7s .25s cubic-bezier(.1,.7,.4,1) both}@keyframes tcf{0%{transform:none;opacity:1}60%{opacity:1}to{transform:translate(var(--x),calc(var(--y) + 190px)) rotate(var(--r));opacity:0}}}
 main .rc a.btn{display:inline-block;background:none;color:var(--ink)!important;border:1px solid var(--line);font-weight:400}
 .rad .u{font-size:13px;font-weight:600}.rad .r{font-size:14px;font-weight:400;fill:#ffffffd9}@media(max-width:800px){.rad .r{font-size:16px}.rad .u{font-size:14px}}
+/* partiju saraksts */
+.pcw{display:flex;gap:10px;align-items:center}.pcw>div{min-width:0}.pcs{width:32px;height:32px;flex:none}.pcs rect{fill:#7fa9ae}@media(min-width:701px){small.sh{display:none}}@media(max-width:700px){.pcw{gap:8px}.pcs{width:28px;height:28px}}
