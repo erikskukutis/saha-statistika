@@ -82,3 +82,5 @@ main .kpis .up{color:var(--good)}main .kpis .dn{color:var(--bad)}main .kpis .sim
 /* uz sarkanā un zilganzaļā laukuma krāsaini cipari nav salasāmi, tāpēc tie ir uz tumša pamata */
 main .cmp b:is(.up,.dn,.sim){--good:#6fe3ae;--bad:#ff9f82;--sim:#ffd58a;background:#10191b;border-radius:6px;padding:1px 7px}
 .rad .n{fill:#fff}.rad .n.up{fill:#4fc99a}.rad .n.dn{fill:#ff8a66}.rad .n.sim{fill:#f0c75e}
+
+.acn{border:1px solid var(--line);border-left:5px solid var(--sim);border-radius:12px;padding:14px 18px 16px;margin-top:22px}.acn b{font:800 24px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif}.acn p{margin:6px 0 12px}.acn+.brt{margin-top:12px}

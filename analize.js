@@ -2,7 +2,7 @@
 (root => {
 const { Board, mv, hash, RAY, KG } = root.Sahs, VAL = [0, 1, 3, 3, 5, 9, 100];
 const HOWS = ["checkmated", "resigned", "timeout", "abandoned", "repetition", "stalemate", "insufficient", "agreed", "timevsinsufficient", "50move", "aborted"], DRAWS = ["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"];
-const wc = c => 2 / (1 + Math.exp(-.00368208 * c)) - 1, acc = l => Math.min(100, Math.max(0, 103.1668 * Math.exp(-.04354 * l) - 3.1669));
+const wc = c => 2 / (1 + Math.exp(-.00368208 * c)) - 1, STRICT = 1.8, acc = l => 100 - STRICT * (100 - Math.min(100, Math.max(0, 103.1668 * Math.exp(-.04354 * l) - 3.1669)));
 const val = (b, s) => VAL[b.type(s)], capval = (b, m) => b.isEp(m) ? 1 : val(b, m.t);
 const between = (a, b) => { for (const r of RAY[a]) { const k = r.indexOf(b); if (k >= 0) return r.slice(0, k) } return [] }, dirOf = (a, b) => RAY[a].find(r => r.includes(b));
 /* labākais materiāla ieguvums pusei, kurai ir gājiens, sitot uz s */
