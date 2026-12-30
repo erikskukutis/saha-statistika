@@ -67,3 +67,9 @@ main .rc a.btn{display:inline-block;background:none;color:var(--ink)!important;b
 /* partiju saraksts */
 .pcw{display:flex;gap:10px;align-items:center}.pcw>div{min-width:0}.pcs{width:32px;height:32px;flex:none}.pcs rect{fill:#7fa9ae}@media(min-width:701px){small.sh{display:none}}@media(max-width:700px){.pcw{gap:8px}.pcs{width:28px;height:28px}}
 @media(max-height:760px){.tpa{width:130px}.tpi{padding:18px 20px 16px}.tpi h2{font-size:32px}#tp .row{margin-top:14px}}
+/* jauns rekords */
+.tpa.sm{width:120px}.trv{font-size:22px}.trv b,.trl strong{color:#ffd58a}.trv s,.trl s{text-decoration:none;opacity:.75}.trv b{font-size:30px}
+.trl{list-style:none;padding:0;margin:12px 0;text-align:left}.trl li{border-top:1px solid #ffffff30;padding:10px 0}.trl b,.trl span,.trl small{display:block}.trl span{font-size:20px}.trl small{opacity:.85;font-size:14px;line-height:1.35}
+.mhe .mru{opacity:.85;margin:0 0 10px;font-size:15px}
+/* pogas tumšajā režīmā: vietnes stils tur liek tumšu tekstu uz tumša fona */
+:root:root:root main a.btn:not(.on){color:#f7f1e3!important}:root:root:root main .rc a.btn{color:var(--ink)!important}
