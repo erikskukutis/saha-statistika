@@ -73,3 +73,11 @@ main .rc a.btn{display:inline-block;background:none;color:var(--ink)!important;b
 .mhe .mru{opacity:.85;margin:0 0 10px;font-size:15px}
 /* pogas tumšajā režīmā: vietnes stils tur liek tumšu tekstu uz tumša fona */
 :root:root:root main a.btn:not(.on){color:#f7f1e3!important}:root:root:root main .rc a.btn{color:var(--ink)!important}
+/* skaitļu krāsas: zaļš labākais, sarkans sliktākais, dzeltens vienādi; uz tumši zaļajiem laukumiem vienmēr gaišie toņi */
+:root{--sim:light-dark(#8a6400,#f0c75e)}.sim{color:var(--sim)}
+:is(.qc,.mhe,.mfi,.mgo,#tp){--good:#6fe3ae;--bad:#ff9f82;--sim:#ffd58a}
+main .mgo li span span{display:inline;margin:0}.mhe .mdl.up{color:var(--good)}.mhe .mdl.dn{color:var(--bad)}main .kpis b span,main .kpis span span{display:inline;font:inherit}main .kpis b span:not([class]){color:inherit}.mvs small b{display:inline;font:inherit;font-weight:700}
+.chg span span.dn,.chg span span.up{font-size:inherit}.trv b,.trl strong{color:var(--good)}
+main .kpis .up{color:var(--good)}main .kpis .dn{color:var(--bad)}main .kpis .sim{color:var(--sim)}
+/* uz sarkanā un zilganzaļā laukuma krāsaini cipari nav salasāmi, tāpēc tie ir uz tumša pamata */
+main .cmp b:is(.up,.dn,.sim){--good:#6fe3ae;--bad:#ff9f82;--sim:#ffd58a;background:#10191b;border-radius:6px;padding:1px 7px}
