@@ -30,7 +30,7 @@ async function sync(name) { const id = (name || U.id).toLowerCase(), first = !U 
   await putAll("games", keep.map(g => [g.id, g])); G = keep; U = { id, name: p.url?.split("/").pop() || p.username, best: st?.chess_rapid?.best?.rating || 0, sync: Date.now() }; await put("kv", "user", U) }
 
 /* vecāko mēnešu kopsavilkumi (riki/menesi.mjs): skaitļi bez vārdiem; nolasa vienreiz katrā lietotnes versijā */
-async function oldM() { const id = U.id, k = "cs.mold", v = id + " " + self.VERSIJA; try { if (localStorage.getItem(k) == v) return; const r = await fetch(`sakums/${Sahs.hash(id)}.m.json`); if (r.ok) Skats.seed(id, await r.json()); else if (r.status != 404) return; const q = await fetch(`sakums/${Sahs.hash(id)}.t.json`); if (q.ok) Skats.seedT(id, await q.json()); else if (q.status != 404) return; localStorage.setItem(k, v) } catch (e) { console.warn("vecākie mēneši", e) } }
+async function oldM() { const id = U.id, k = "mold", v = id + " " + self.VERSIJA; try { if (Skats.mem.get(k) == v) return; const r = await fetch(`sakums/${Sahs.hash(id)}.m.json`); if (r.ok) Skats.seed(id, await r.json()); else if (r.status != 404) return; const q = await fetch(`sakums/${Sahs.hash(id)}.t.json`); if (q.ok) Skats.seedT(id, await q.json()); else if (q.status != 404) return; Skats.mem.set(k, v) } catch (e) { console.warn("vecākie mēneši", e) } }
 
 // ── Turnīri ─────────────────────────────────────────────
 async function cup(u) { const d = await api(u, 2), s = d.settings || {}, sw = s.type == "swiss", played = new Set, pts = {}, nr = {}; let full = true;
