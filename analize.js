@@ -57,7 +57,7 @@ function feat(g, A, BOOK, only) { const F = {}, add = (k, v = 1) => { F[k] = (F[
         let rd = 0; if (mine && bad && i + 1 < A.length && A[i + 1][2]) { const x = mv(A[i + 1][2]), y = b2.type(x.t), w = b2.type(x.f); rd = +((y == 4 || y == 5) && (w == 2 || w == 3)) }
         let mt = null; if (loss >= 10 && i + 1 < A.length && A[i + 1][2]) { mt = motif(b2, mv(A[i + 1][2]), A[i + 1][0]); add(`${k}ta${mt}`); prev = mt }
         if (loss >= 5 && bm) bests[i] = [b.san(bm), best]; cat = bad ? 9 : loss >= 10 ? 8 : loss >= 5 ? 7 : isbk ? 6 : loss < .5 || best == u ? 3 : loss < 2 ? 4 : 5; if (chance != null && loss >= 10) add(k + "x10");
-        if (mine && loss >= 10 && bm) mom.push([i, b.fen(), +(us > 0), S[i], u, b.san(bm), best, bef, aft, mt, chance, ph, sec, bad ? 0 : 4, rd]) }
+        if (mine && loss >= 10 && bm) mom.push([i, b.fen(), +(us > 0), S[i], u, b.san(bm), best, bef, aft, mt, chance, ph, sec, bad ? 0 : 4, rd, [..."KQkq"].filter((_, j) => b.c & 1 << j).join("") || "-", b.ep >= 0 ? root.Sahs.name(b.ep) : "-"]) }
       if (loss <= 2 && bef >= -200 && bef <= 600 && aft >= -50 && !m.p && pt != 6 && !b.check() && !mate) { const off = offer(b2, us); if (off - capval(b, m) >= 2 && off > offer(b.nul(), us) && bril.push(i) && deep(only?.b?.[i])) { add(k + "br"); cat = 0; if (mine) mom.push([i, b.fen(), +(us > 0), S[i], u, S[i], u, bef, aft, null, null, ph, sec, 1]) } }
       const row = [i, b.fen(), +(us > 0), S[i], u, S[i], u, bef, aft, null, chance, ph, sec]; if (live && cat == 3 && chance != null && chance != 1 && best == u && !forced) cand.push([i, k, mine ? row : null]);
       if (cat != null) add(`${k}x${cat}`); pend = cat != null && !mate ? [i, k, cat, row] : null; cats.push(cat) }

@@ -85,3 +85,5 @@ main .cmp b:is(.up,.dn,.sim){--good:#6fe3ae;--bad:#ff9f82;--sim:#ffd58a;backgrou
 
 .acn{border:1px solid var(--line);border-left:5px solid var(--sim);border-radius:12px;padding:14px 18px 16px;margin-top:22px}.acn b{font:800 24px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif}.acn p{margin:6px 0 12px}.acn+.brt{margin-top:12px}
 .crd text{font:700 13px "Sofia Sans",Arial,sans-serif;fill:currentColor;opacity:.85;text-anchor:middle;pointer-events:none}article.go .crd text{font-size:19px}main .bd,dialog .bd{border-radius:0;box-shadow:none}
+/* treniņi: sirdis bez pogas fona, dienas treniņa poga dzeltena */
+main .hrt.on{background:none!important}@media(max-width:700px){main .hrt{width:21px;height:21px}.rnh{column-gap:12px}}.bt em,.rnh em{font-style:normal}main .dmx a.btn.on{background:#f2c14e!important;border-color:#f2c14e!important;color:#152326!important}
