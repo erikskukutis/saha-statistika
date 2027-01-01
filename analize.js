@@ -8,7 +8,8 @@ const between = (a, b) => { for (const r of RAY[a]) { const k = r.indexOf(b); if
 /* labākais materiāla ieguvums pusei, kurai ir gājiens, sitot uz s */
 function see(b, s) { if (!b.b[s] || b.color(s) == b.t) return 0; for (const f of b.attackers(b.t, s).sort((x, y) => val(b, x) - val(b, y) || x - y)) { const m = { f, t: s }; if (b.type(f) == 1 && (s < 8 || s > 55)) m.p = 5; if (b.safe(m)) return Math.max(0, val(b, s) - see(b.after(m), s)) } return 0 }
 /* taktikas veids: 0 mats, 1 neaizsargāta figūra, 2 dakša, 3 atklātais uzbrukums, 4 piesiešana, 5 aizsarga likvidēšana, 6 noķerta figūra, 7 cits */
-function motif(b, m, v) { if (v >= 9995) return 0; const us = b.t, them = -us, cv = capval(b, m), b2 = b.after(m), to = m.t, back = see(b2, to); if (cv >= 3 && cv - back >= 2) return 1;
+/* got: cik vērts bija tas, ko kļūdas gājiens pats tikko paņēma tajā pašā lauciņā (vienāda maiņa nav atdota figūra) */
+function motif(b, m, v, got = 0) { if (v >= 9995) return 0; const us = b.t, them = -us, cv = capval(b, m), b2 = b.after(m), to = m.t, back = see(b2, to); if (cv >= 3 && cv - back - got >= 2) return 1;
   const V = s => val(b2, s), loose = s => !b2.attacked(them, s), foe = s => b2.color(s) == them, slide = s => b2.type(s) > 2 && b2.type(s) < 6;
   for (let s = 0; s < 64; s++) if (b2.color(s) == us && s != to && slide(s) && b.b[s]) { const was = b.attacks(s); for (const t of b2.attacks(s)) if (foe(t) && !was.includes(t) && between(s, t).includes(m.f) && (V(t) > V(s) || (V(t) >= 3 && loose(t)))) return 3 }
   const mine = b2.type(to) != 6 ? V(to) : 0, hit = b2.attacks(to).filter(foe);
@@ -55,7 +56,7 @@ function feat(g, A, BOOK, only) { const F = {}, add = (k, v = 1) => { F[k] = (F[
         if (ph == 2) { const ks = b.king(-us), kz = [...KG[ks], ks], th = []; if (pt > 1 && pt < 6 && !cap && !chk) th.push(0); if (pt != 6 && (chk || b2.attacks(m.t).filter(x => kz.includes(x)).length >= 2 || (cap && kz.includes(m.t)))) th.push(1); if (bef <= -100 || threatened(b)) th.push(2); if (pt == 1 && !cap) th.push(3); if (space(b, us) > space(b, -us)) th.push(4); for (const x of th) { add(`${k}s${x}n`); add(`${k}s${x}a`, ac) } }
         /* radars: pēc rupjas kļūdas pretinieka zirgs vai laidnis paņem dāmu vai torni */
         let rd = 0; if (mine && bad && i + 1 < A.length && A[i + 1][2]) { const x = mv(A[i + 1][2]), y = b2.type(x.t), w = b2.type(x.f); rd = +((y == 4 || y == 5) && (w == 2 || w == 3)) }
-        let mt = null; if (loss >= 10 && i + 1 < A.length && A[i + 1][2]) { mt = motif(b2, mv(A[i + 1][2]), A[i + 1][0]); add(`${k}ta${mt}`); prev = mt }
+        let mt = null; if (loss >= 10 && i + 1 < A.length && A[i + 1][2]) { const ym = mv(A[i + 1][2]); mt = motif(b2, ym, A[i + 1][0], ym.t == m.t ? capval(b, m) : 0); add(`${k}ta${mt}`); prev = mt }
         if (loss >= 5 && bm) bests[i] = [b.san(bm), best]; cat = bad ? 9 : loss >= 10 ? 8 : loss >= 5 ? 7 : isbk ? 6 : loss < .5 || best == u ? 3 : loss < 2 ? 4 : 5; if (chance != null && loss >= 10) add(k + "x10");
         if (mine && loss >= 10 && bm) mom.push([i, b.fen(), +(us > 0), S[i], u, b.san(bm), best, bef, aft, mt, chance, ph, sec, bad ? 0 : 4, rd, [..."KQkq"].filter((_, j) => b.c & 1 << j).join("") || "-", b.ep >= 0 ? root.Sahs.name(b.ep) : "-"]) }
       if (loss <= 2 && bef >= -200 && bef <= 600 && aft >= -50 && !m.p && pt != 6 && !b.check() && !mate) { const off = offer(b2, us); if (off - capval(b, m) >= 2 && off > offer(b.nul(), us) && bril.push(i) && deep(only?.b?.[i])) { add(k + "br"); cat = 0; if (mine) mom.push([i, b.fen(), +(us > 0), S[i], u, S[i], u, bef, aft, null, null, ph, sec, 1]) } }
