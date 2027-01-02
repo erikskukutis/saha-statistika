@@ -87,3 +87,5 @@ main .cmp b:is(.up,.dn,.sim){--good:#6fe3ae;--bad:#ff9f82;--sim:#ffd58a;backgrou
 .crd text{font:700 13px "Sofia Sans",Arial,sans-serif;fill:currentColor;opacity:.85;text-anchor:middle;pointer-events:none}article.go .crd text{font-size:19px}main .bd,dialog .bd{border-radius:0;box-shadow:none}
 /* treniņi: sirdis bez pogas fona, dienas treniņa poga dzeltena */
 main .hrt.on{background:none!important}@media(max-width:700px){main .hrt{width:21px;height:21px}.rnh{column-gap:12px}}.bt em,.rnh em{font-style:normal}main .dmx a.btn.on{background:#f2c14e!important;border-color:#f2c14e!important;color:#152326!important}
+/* „Visi 64 lauciņi”: nosaukums drīkst būt divās rindās, lai „Beigt” paliek blakus atskaitei */
+.coh:has(.c6n){column-gap:12px}.coh:has(.c6n) span:first-child{flex:1 1 0;min-width:0;line-height:1.2}.coh:has(.c6n)>span:nth-child(2){white-space:nowrap}
