@@ -4,3 +4,4 @@ body[data-v=coords] #filters,#cob.nc .crd{display:none}.cor em{display:block;fon
 .mtl .mtn{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--you);color:#06141a;font-weight:800;font-size:22px}
 .c64{margin:22px 0 30px}.c64 h2{margin-top:0}.c64 h4{margin:18px 0 0;font-size:16px}.c64 .row button{flex:1 1 150px}.c64 .nul dd,.coe .cor .nul dd{margin-bottom:auto}.c64 .cor dt,.coe .cor dt{margin-bottom:0}
 .c6n{display:inline-block;min-width:1.25em;text-align:right;font:800 34px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;vertical-align:-4px}
+.coe .c6r{margin:14px 0 22px}.c6r dd{font-size:40px}.coe .c6r>div{justify-content:flex-start}

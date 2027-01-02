@@ -1,1 +1,1 @@
-self.VERSIJA = "2027-01-02.f9ee7114";
+self.VERSIJA = "2027-01-02.017cada4";
